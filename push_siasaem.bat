@@ -20,7 +20,7 @@ if errorlevel 1 goto nogit
 git --version >> "%LOG%" 2>&1
 
 echo  [1/3] 바뀐 파일 모으는 중
-git add -A -- . ":(exclude)push_log.txt" >> "%LOG%" 2>&1
+git add -A >> "%LOG%" 2>&1
 if errorlevel 1 goto fail
 git diff --cached --quiet
 if errorlevel 1 (
