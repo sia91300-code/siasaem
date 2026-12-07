@@ -183,6 +183,16 @@
       .grid-3x2 { grid-template-columns: 1fr; }
       .hero h1 { font-size: 20px; }
     }
+    /* ===== 수업자료 구매 안내 팝업 ===== */
+    .notice-pop { position: fixed; inset: 0; z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.55); }
+    .notice-pop.open { display: flex; }
+    .notice-pop-box { width: min(420px, 100%); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: noticePopIn 0.25s ease; }
+    .notice-pop-box img { display: block; width: 100%; height: auto; max-height: calc(100vh - 120px); object-fit: contain; background: #FFF6F4; }
+    .notice-pop-actions { display: flex; border-top: 1px solid #eee; }
+    .notice-pop-actions button { flex: 1; padding: 14px 10px; border: none; background: #fff; font-family: inherit; font-size: 14px; color: #666; cursor: pointer; }
+    .notice-pop-actions button + button { border-left: 1px solid #eee; font-weight: 700; color: #1a1a1a; }
+    .notice-pop-actions button:hover { background: #fafafa; }
+    @keyframes noticePopIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   </style>
 <script type="application/ld+json">
 {
@@ -245,7 +255,7 @@
 
     <!-- 누적 판매 뱃지 -->
     <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:32px;">
-      <span style="background-color:#1a1a1a; color:#fff; padding:9px 20px; border-radius:100px; font-size:13px; font-weight:700; letter-spacing:-0.1px;">🏆 누적 판매 400회 이상</span>
+      <span style="background-color:#1a1a1a; color:#fff; padding:9px 20px; border-radius:100px; font-size:13px; font-weight:700; letter-spacing:-0.1px;">🏆 누적 판매 500회 이상</span>
       <span style="background-color:#1a1a1a; color:#fff; padding:9px 20px; border-radius:100px; font-size:13px; font-weight:700; letter-spacing:-0.1px;">✅ 현장에서 바로 쓰는 완성형 자료</span>
       <span style="background-color:#1a1a1a; color:#fff; padding:9px 20px; border-radius:100px; font-size:13px; font-weight:700; letter-spacing:-0.1px;">👩‍🏫 방과후·늘봄·학원 특강 선생님들이 선택</span>
     </div>
@@ -331,6 +341,33 @@
 © 2026 시아쌤음악교육 · All rights reserved</p>
     <p style="margin-top:8px; color:#aaa;">문의: open.kakao.com/me/Musiceducation</p>
   </footer>
+
+  <!-- 수업자료 구매 안내 팝업 (2027년 1월 13일까지 자동 노출) -->
+  <div class="notice-pop" id="noticePop">
+    <div class="notice-pop-box">
+      <img src="materials-notice.png" alt="수업자료 구매 안내 - 12월 22일부터 수업자료 가격이 인상돼요. 12월 22일부터 1월 13일까지는 바로 전송이 어렵고 정해진 시간에 일괄 전송돼요.">
+      <div class="notice-pop-actions">
+        <button type="button" onclick="closeNoticePop(true)">오늘 하루 보지 않기</button>
+        <button type="button" onclick="closeNoticePop(false)">닫기</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var pop = document.getElementById('noticePop');
+      var KEY = 'materials_notice_hide_date';
+      var today = new Date().toDateString();
+      var showUntil = new Date('2027-01-14T00:00:00+09:00');
+      var hidden = null;
+      try { hidden = localStorage.getItem(KEY); } catch (e) {}
+      if (new Date() < showUntil && hidden !== today) pop.classList.add('open');
+      window.closeNoticePop = function (hideToday) {
+        pop.classList.remove('open');
+        if (hideToday) { try { localStorage.setItem(KEY, today); } catch (e) {} }
+      };
+      pop.addEventListener('click', function (e) { if (e.target === pop) window.closeNoticePop(false); });
+    })();
+  </script>
 
 </body>
 </html>

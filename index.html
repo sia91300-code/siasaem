@@ -303,7 +303,7 @@
     .consult-title { font-size: 20px; font-weight: 700; color: #1a1a1a; text-align: center; margin-bottom: 8px; letter-spacing: -0.3px; }
     .consult-sub { font-size: 14px; color: #888; text-align: center; margin-bottom: 32px; }
     .consult-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 760px; margin: 0 auto; }
-    .consult-card { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1.5px solid #1a1a1a; border-radius: 16px; padding: 28px 24px; text-decoration: none; color: #1a1a1a; transition: transform 0.15s, box-shadow 0.15s; }
+    .consult-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; background: #fff; border: 1.5px solid #1a1a1a; border-radius: 16px; padding: 28px 24px; text-decoration: none; color: #1a1a1a; transition: transform 0.15s, box-shadow 0.15s; }
     .consult-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
     .consult-card .icon { font-size: 30px; margin-bottom: 12px; }
     .consult-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.45; }
@@ -311,31 +311,12 @@
     .consult-card .tag { margin-top: auto; padding: 8px 16px; background: #1a1a1a; color: #fff; border-radius: 100px; font-size: 12px; font-weight: 700; }
 
     /* ===== 시아쌤 음악교육 소식 ===== */
-    .news-section { padding: 80px 24px; background: #fff; }
-    .news-section h2 { font-size: 22px; font-weight: 700; color: #1a1a1a; text-align: center; margin-bottom: 40px; letter-spacing: -0.3px; }
-    .news-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-    .news-item { display: flex; gap: 20px; align-items: flex-start; padding: 22px 24px; border: 1px solid #eee; border-radius: 14px; text-decoration: none; color: #1a1a1a; background: #fafafa; transition: border-color 0.15s, background 0.15s; }
-    a.news-item:hover { border-color: #1a1a1a; background: #fff; }
-    .news-date { flex-shrink: 0; font-size: 12px; font-weight: 700; color: #E2553A; padding-top: 3px; min-width: 64px; }
-    .news-label { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; background: #FFE3DB; margin-bottom: 8px; }
-    .news-item h3 { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 4px; }
-    .news-item p { font-size: 13px; color: #777; line-height: 1.7; }
-    @media (max-width: 768px) {
-      .news-section { padding: 56px 20px; }
-      .news-section h2 { font-size: 19px; margin-bottom: 28px; }
-    }
-    @media (max-width: 600px) {
-      .consult-grid { grid-template-columns: 1fr; }
-      .news-item { flex-direction: column; gap: 6px; padding: 18px 18px; }
-    }
-    /* ===== 시아쌤 음악교육 소식 ===== */
     .news-section { padding: 80px 24px; background: #fff; text-align: center; }
     .news-section h2 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 40px; letter-spacing: -0.3px; }
-    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1000px; margin: 0 auto; }
-    .news-card { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: none; border-radius: 16px; overflow: hidden; background: #222; cursor: zoom-in; }
-    .news-card::before { content: ""; position: absolute; inset: -40px; background-image: var(--img); background-size: cover; background-position: center; filter: blur(26px) brightness(0.55); }
-    .news-card img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 0.25s; }
-    .news-card:hover img { transform: scale(1.03); }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+    .news-card { display: block; width: 100%; padding: 0; border: none; background: none; border-radius: 14px; overflow: hidden; cursor: zoom-in; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; }
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.14); }
+    .news-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
     .news-lightbox { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,0.88); cursor: zoom-out; }
     .news-lightbox.open { display: flex; }
     .news-lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
@@ -343,12 +324,12 @@
     @media (max-width: 768px) {
       .news-section { padding: 56px 20px; }
       .news-section h2 { font-size: 19px; margin-bottom: 28px; }
-      .news-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     }
     @media (max-width: 600px) {
-      .news-grid { display: flex; gap: 12px; margin: 0 -20px; padding: 0 20px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .news-grid { display: flex; gap: 12px; margin: 0 -20px; padding: 4px 20px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .news-grid::-webkit-scrollbar { display: none; }
-      .news-card { flex: 0 0 78%; scroll-snap-align: center; }
+      .news-card { flex: 0 0 84%; scroll-snap-align: center; }
     }
   </style>
 <script type="application/ld+json">
@@ -447,17 +428,17 @@
     <div class="consult-title">💡 1:1 컨설팅</div>
     <div class="consult-sub">혼자 고민하지 말고, 먼저 걸어본 사람에게 물어보세요</div>
     <div class="consult-grid">
-      <a href="https://open.kakao.com/me/Musiceducation" target="_blank" class="consult-card">
+      <a href="consulting-teacher.html" class="consult-card">
         <div class="icon">🏫</div>
         <h3>학교 예술강사 컨설팅</h3>
         <p>초등 예술강사 · 늘봄 · 방과후 강사<br>지원부터 수업 준비까지 1:1로 함께해요</p>
-        <span class="tag">컨설팅 문의하기 →</span>
+        <span class="tag">자세히 보기 →</span>
       </a>
-      <a href="https://open.kakao.com/me/Musiceducation" target="_blank" class="consult-card">
+      <a href="consulting-lesson.html" class="consult-card">
         <div class="icon">🎹</div>
         <h3>개인레슨 컨설팅</h3>
         <p>레슨 운영 · 학생 모집 · 수업 구성<br>내 상황에 맞춰 1:1로 함께 고민해요</p>
-        <span class="tag">컨설팅 문의하기 →</span>
+        <span class="tag">자세히 보기 →</span>
       </a>
     </div>
   </div>
@@ -503,9 +484,9 @@
   <div class="news-section">
     <h2>📢 시아쌤 음악교육 소식</h2>
     <div class="news-grid">
-      <button type="button" class="news-card" style="--img:url('news/news_01_salonne.jpg')" onclick="openNews(this)"><img src="news/news_01_salonne.jpg" alt="2026 제 3회 오프라인 모임" loading="lazy"></button>
-      <button type="button" class="news-card" style="--img:url('news/news_02_recital.jpg')" onclick="openNews(this)"><img src="news/news_02_recital.jpg" alt="2026 제자연주회" loading="lazy"></button>
-      <button type="button" class="news-card" style="--img:url('news/news_03_concert.jpg')" onclick="openNews(this)"><img src="news/news_03_concert.jpg" alt="2026 시아쌤 음악교육 기획 연주" loading="lazy"></button>
+      <button type="button" class="news-card" onclick="openNews(this)"><img src="news/news_01_salonne.jpg?v=2" alt="2026 제 3회 오프라인 모임" loading="lazy"></button>
+      <button type="button" class="news-card" onclick="openNews(this)"><img src="news/news_02_recital.jpg?v=2" alt="2026 제자연주회" loading="lazy"></button>
+      <button type="button" class="news-card" onclick="openNews(this)"><img src="news/news_03_concert.jpg?v=2" alt="2026 시아쌤 음악교육 기획 연주" loading="lazy"></button>
     </div>
   </div>
 
