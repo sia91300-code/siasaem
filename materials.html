@@ -70,6 +70,11 @@
       font-weight: 400;
     }
 
+    /* 감사 쿠폰 배너 (2027년 1월 13일까지만 보임) */
+    .coupon-event { display: none; max-width: 520px; margin: 32px auto 0; }
+    .coupon-event.show { display: block; }
+    .coupon-event img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+
     /* 리뷰 슬라이드 */
     .review-section {
       padding: 64px 24px;
@@ -229,6 +234,15 @@
       <p>‼️‼️ 구매를 원하는 수업 내용을 클릭하세요. 수업 자료는 순차적으로 업로드됩니다.</p>
       <p>원하시는 수업 내용이 있다면 문의 주세요.</p>
     </div>
+    <!-- 감사 쿠폰 배너: 2027년 1월 14일 0시부터 자동으로 숨겨짐 -->
+    <div class="coupon-event" id="couponEvent">
+      <img src="thanks-coupon.png" alt="2026 감사 이벤트 - 학교 수업자료 1만원 할인 쿠폰. 4만원 이상 구매 시 사용. 할인코드는 인스타그램 댓글로 안내해 드려요.">
+    </div>
+    <script>
+      (function () {
+        if (new Date() < new Date('2027-01-14T00:00:00+09:00')) document.getElementById('couponEvent').classList.add('show');
+      })();
+    </script>
   </div>
 
   <!-- 후기 슬라이드 -->
